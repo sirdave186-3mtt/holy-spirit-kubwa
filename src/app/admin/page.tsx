@@ -171,29 +171,36 @@ export default function ParishAdminPage() {
         <div className="min-h-screen bg-[#F8FAFC] pb-16">
             {/* Admin Top Bar */}
             <header className="border-b border-slate-200 bg-[#0F2342] px-4 py-4 text-white sm:px-6">
-                <div className="mx-auto flex max-w-6xl items-center justify-between">
+                <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#8B1E1E]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#8B1E1E]">
                             <Cross className="h-5 w-5" />
                         </div>
-                        <div>
-                            <h1 className="text-base font-bold sm:text-lg">
+                        <div className="min-w-0">
+                            <h1 className="truncate text-base font-bold sm:text-lg">
                                 Parish Admin Dashboard
                             </h1>
                             <p className="text-xs text-slate-300">
-                                Holy Spirit Catholic Church, Kubwa •{" "}
+                                Holy Spirit Catholic Church, Kubwa
+                            </p>
+                            <p className="mt-0.5 text-[11px] font-medium">
                                 {data.connected ? (
-                                    <span className="text-emerald-300">Live Supabase Connected</span>
+                                    <span className="text-emerald-300">● Live Supabase Connected</span>
                                 ) : (
-                                    <span className="text-amber-300">Preview Mode (Add .env keys to persist)</span>
+                                    <span className="text-amber-300">● Preview Mode</span>
                                 )}
                             </p>
                         </div>
                     </div>
 
-                    <Button asChild size="sm" variant="outline" className="rounded-full border-white/25 bg-white/10 text-white hover:bg-white/20">
+                    <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="w-fit rounded-full border-white/25 bg-white/10 text-xs text-white hover:bg-white/20"
+                    >
                         <Link href="/">
-                            <ArrowLeft className="mr-1.5 h-4 w-4" />
+                            <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
                             View Live Site
                         </Link>
                     </Button>
@@ -201,23 +208,31 @@ export default function ParishAdminPage() {
             </header>
 
             {/* Admin Tabs */}
-            <main className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+            <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
                 <Tabs defaultValue="intentions" className="space-y-6">
-                    <TabsList className="grid w-full grid-cols-3 bg-white p-1 border border-slate-200">
-                        <TabsTrigger value="intentions" className="text-xs sm:text-sm">
-                            <Inbox className="mr-1.5 h-4 w-4" />
-                            Mass Intentions ({data.intentions.length})
+                    <TabsList className="grid h-auto w-full grid-cols-1 gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 sm:grid-cols-3">
+                        <TabsTrigger
+                            value="intentions"
+                            className="justify-start gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold sm:justify-center sm:text-sm"
+                        >
+                            <Inbox className="h-4 w-4 shrink-0" />
+                            <span>Mass Intentions ({data.intentions.length})</span>
                         </TabsTrigger>
-                        <TabsTrigger value="bulletin" className="text-xs sm:text-sm">
-                            <FileUp className="mr-1.5 h-4 w-4" />
-                            Smart Bulletin Sync
+                        <TabsTrigger
+                            value="bulletin"
+                            className="justify-start gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold sm:justify-center sm:text-sm"
+                        >
+                            <FileUp className="h-4 w-4 shrink-0" />
+                            <span>Smart Bulletin Sync</span>
                         </TabsTrigger>
-                        <TabsTrigger value="homilies" className="text-xs sm:text-sm">
-                            <BookOpen className="mr-1.5 h-4 w-4" />
-                            Homily AI Publisher
+                        <TabsTrigger
+                            value="homilies"
+                            className="justify-start gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold sm:justify-center sm:text-sm"
+                        >
+                            <BookOpen className="h-4 w-4 shrink-0" />
+                            <span>Homily AI Publisher</span>
                         </TabsTrigger>
                     </TabsList>
-
                     {/* TAB 1: MASS INTENTIONS INBOX */}
                     <TabsContent value="intentions" className="space-y-4">
                         <Card>
