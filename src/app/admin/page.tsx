@@ -19,8 +19,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
-const [activeTab, setActiveTab] = useState<"intentions" | "bulletin" | "homilies">("intentions");
+
 export default function ParishAdminPage() {
+    const [activeTab, setActiveTab] = useState<"intentions" | "bulletin" | "homilies">("intentions");
     const [unlocked, setUnlocked] = useState(false);
     const [pin, setPin] = useState("");
     const [loading, setLoading] = useState(true);
@@ -222,8 +223,8 @@ export default function ParishAdminPage() {
                             aria-selected={activeTab === "intentions"}
                             onClick={() => setActiveTab("intentions")}
                             className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "intentions"
-                                    ? "bg-[#0F2342] text-white shadow-xs"
-                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                ? "bg-[#0F2342] text-white shadow-xs"
+                                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                 }`}
                         >
                             <Inbox className="h-4 w-4 shrink-0" />
@@ -236,8 +237,8 @@ export default function ParishAdminPage() {
                             aria-selected={activeTab === "bulletin"}
                             onClick={() => setActiveTab("bulletin")}
                             className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "bulletin"
-                                    ? "bg-[#0F2342] text-white shadow-xs"
-                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                ? "bg-[#0F2342] text-white shadow-xs"
+                                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                 }`}
                         >
                             <FileUp className="h-4 w-4 shrink-0" />
@@ -250,8 +251,8 @@ export default function ParishAdminPage() {
                             aria-selected={activeTab === "homilies"}
                             onClick={() => setActiveTab("homilies")}
                             className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "homilies"
-                                    ? "bg-[#0F2342] text-white shadow-xs"
-                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                ? "bg-[#0F2342] text-white shadow-xs"
+                                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                 }`}
                         >
                             <BookOpen className="h-4 w-4 shrink-0" />
