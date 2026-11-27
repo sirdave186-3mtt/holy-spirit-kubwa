@@ -18,8 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
+const [activeTab, setActiveTab] = useState<"intentions" | "bulletin" | "homilies">("intentions");
 export default function ParishAdminPage() {
     const [unlocked, setUnlocked] = useState(false);
     const [pin, setPin] = useState("");
@@ -208,33 +208,59 @@ export default function ParishAdminPage() {
             </header>
 
             {/* Admin Tabs */}
+            {/* Admin Tabs */}
             <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
-                <Tabs defaultValue="intentions" className="space-y-6">
-                    <TabsList className="grid h-auto w-full grid-cols-1 gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 sm:grid-cols-3">
-                        <TabsTrigger
-                            value="intentions"
-                            className="justify-start gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold sm:justify-center sm:text-sm"
+                <div className="space-y-6">
+                    {/* Mobile-First Stacked / Desktop 3-Column Tab Bar */}
+                    <div
+                        role="tablist"
+                        className="grid w-full grid-cols-1 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs sm:grid-cols-3"
+                    >
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeTab === "intentions"}
+                            onClick={() => setActiveTab("intentions")}
+                            className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "intentions"
+                                    ? "bg-[#0F2342] text-white shadow-xs"
+                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                }`}
                         >
                             <Inbox className="h-4 w-4 shrink-0" />
                             <span>Mass Intentions ({data.intentions.length})</span>
-                        </TabsTrigger>
-                        <TabsTrigger
-                            value="bulletin"
-                            className="justify-start gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold sm:justify-center sm:text-sm"
+                        </button>
+
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeTab === "bulletin"}
+                            onClick={() => setActiveTab("bulletin")}
+                            className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "bulletin"
+                                    ? "bg-[#0F2342] text-white shadow-xs"
+                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                }`}
                         >
                             <FileUp className="h-4 w-4 shrink-0" />
                             <span>Smart Bulletin Sync</span>
-                        </TabsTrigger>
-                        <TabsTrigger
-                            value="homilies"
-                            className="justify-start gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold sm:justify-center sm:text-sm"
+                        </button>
+
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={activeTab === "homilies"}
+                            onClick={() => setActiveTab("homilies")}
+                            className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "homilies"
+                                    ? "bg-[#0F2342] text-white shadow-xs"
+                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                }`}
                         >
                             <BookOpen className="h-4 w-4 shrink-0" />
                             <span>Homily AI Publisher</span>
-                        </TabsTrigger>
-                    </TabsList>
+                        </button>
+                    </div>
+
                     {/* TAB 1: MASS INTENTIONS INBOX */}
-                    <TabsContent value="intentions" className="space-y-4">
+                    {activeTab === "intentions" && (
                         <Card>
                             <CardHeader>
                                 <CardTitle className="text-lg text-[#0F2342]">
@@ -293,15 +319,15 @@ export default function ParishAdminPage() {
                                 )}
                             </CardContent>
                         </Card>
-                    </TabsContent>
+                    )}
 
                     {/* TAB 2: SMART WEEKLY BULLETIN SYNC */}
-                    <TabsContent value="bulletin">
+                    {activeTab === "bulletin" && (
                         <Card>
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2 text-lg text-[#0F2342]">
-                                    <Sparkles className="h-5 w-5 text-[#8B1E1E]" />
-                                    Upload Weekly Bulletin PDF (Auto-Syncs Announcements & AI Concierge)
+                                    <Sparkles className="h-5 w-5 shrink-0 text-[#8B1E1E]" />
+                                    <span>Upload Weekly Bulletin PDF</span>
                                 </CardTitle>
                                 <CardDescription>
                                     Upload the Sunday PDF bulletin. AI will automatically extract the top announcements and update the 24/7 Parish Chatbot knowledge base.
@@ -332,7 +358,7 @@ export default function ParishAdminPage() {
                                     <Button
                                         type="submit"
                                         disabled={parsingBulletin}
-                                        className="rounded-full bg-[#8B1E1E] text-white hover:bg-[#6E1616]"
+                                        className="w-full rounded-full bg-[#8B1E1E] text-white hover:bg-[#6E1616] sm:w-auto"
                                     >
                                         {parsingBulletin ? (
                                             <>
@@ -359,15 +385,15 @@ export default function ParishAdminPage() {
                                 )}
                             </CardContent>
                         </Card>
-                    </TabsContent>
+                    )}
 
                     {/* TAB 3: INTERACTIVE HOMILY SUMMARIZER */}
-                    <TabsContent value="homilies">
+                    {activeTab === "homilies" && (
                         <Card>
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2 text-lg text-[#0F2342]">
-                                    <Sparkles className="h-5 w-5 text-[#8B1E1E]" />
-                                    Publish Sunday Homily with AI Spiritual Takeaways
+                                    <Sparkles className="h-5 w-5 shrink-0 text-[#8B1E1E]" />
+                                    <span>Publish Sunday Homily</span>
                                 </CardTitle>
                                 <CardDescription>
                                     Paste the YouTube video link and brief homily notes or scripture readings—AI generates 3 concise spiritual takeaways automatically.
@@ -405,7 +431,7 @@ export default function ParishAdminPage() {
                                     <Button
                                         type="submit"
                                         disabled={summarizing}
-                                        className="rounded-full bg-[#0F2342] text-white"
+                                        className="w-full rounded-full bg-[#0F2342] text-white sm:w-auto"
                                     >
                                         {summarizing ? (
                                             <>
@@ -432,8 +458,8 @@ export default function ParishAdminPage() {
                                 )}
                             </CardContent>
                         </Card>
-                    </TabsContent>
-                </Tabs>
+                    )}
+                </div>
             </main>
         </div>
     );
