@@ -37,9 +37,9 @@ export async function buildGroundedParishContext(): Promise<string> {
                 .order("created_at", { ascending: false })
                 .limit(2);
 
-            // Don't let slow DB latency delay the AI Concierge beyond 800ms
+            // Don't let slow DB latency delay the AI Concierge beyond 1,500ms
             const timeoutPromise = new Promise<{ data: null }>((resolve) =>
-                setTimeout(() => resolve({ data: null }), 800)
+                setTimeout(() => resolve({ data: null }), 1500)
             );
 
             const { data } = (await Promise.race([queryPromise, timeoutPromise])) as any;
@@ -93,6 +93,6 @@ LATEST WEEKLY BULLETINS & ANNOUNCEMENTS:
 ${latestBulletinsText}
 `.trim();
 
-    cachedContext = { text: context, expiresAt: Date.now() + 60_000 };
+    cachedContext = { text: context, expiresAt: Date.now() + 5 * 60_000 };
     return context;
 }

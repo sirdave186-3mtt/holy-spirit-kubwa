@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getGeminiClient, buildGroundedParishContext } from "@/lib/gemini";
 
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 export async function POST(req: Request) {
     try {
@@ -39,15 +39,21 @@ ${parishKnowledge}
             parts: [{ text: m.content }],
         }));
 
-        const response = await ai.models.generateContent({
-            model: "gemini-3.8-flash",
+        const geminiPromise = ai.models.generateContent({
+            model: "gemini-3.5-flash-lite",
             contents: formattedHistory,
             config: {
                 systemInstruction,
                 temperature: 0.2,
-                thinkingConfig: { thinkingBudget: 0 },
+                thinkingConfig: { thinkingLevel: "minimal" as any },
             },
         });
+
+        const timeoutPromise = new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error("Gemini API request timed out after 15s")), 15_000)
+        );
+
+        const response = await Promise.race([geminiPromise, timeoutPromise]);
 
         return NextResponse.json({
             reply:
