@@ -83,7 +83,6 @@ export function ParishConciergeWidget() {
         if (!trimmed || loading) return;
 
         const updated: ChatMessage[] = [...messages, { role: "user", content: trimmed }];
-        // Add empty assistant placeholder immediately for real-time streaming
         setMessages([...updated, { role: "assistant", content: "" }]);
         setInput("");
         setLoading(true);
@@ -95,22 +94,15 @@ export function ParishConciergeWidget() {
                 body: JSON.stringify({ messages: updated }),
             });
 
-            if (!res.body) throw new Error("No response stream");
-
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder();
-            let accumulated = "";
-
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                accumulated += decoder.decode(value, { stream: true });
-                setMessages((prev) => {
-                    const copy = [...prev];
-                    copy[copy.length - 1] = { role: "assistant", content: accumulated };
-                    return copy;
-                });
-            }
+            const data = await res.json();
+            setMessages((prev) => {
+                const copy = [...prev];
+                copy[copy.length - 1] = {
+                    role: "assistant",
+                    content: data.reply || "How else may I assist you today?",
+                };
+                return copy;
+            });
         } catch {
             setMessages((prev) => {
                 const copy = [...prev];
@@ -124,7 +116,6 @@ export function ParishConciergeWidget() {
             setLoading(false);
         }
     };
-
     return (
         <>
             {!open && (
@@ -172,8 +163,8 @@ export function ParishConciergeWidget() {
                             >
                                 <div
                                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs ${msg.role === "user"
-                                            ? "bg-[#8B1E1E] text-white"
-                                            : "bg-[#0F2342] text-amber-300"
+                                        ? "bg-[#8B1E1E] text-white"
+                                        : "bg-[#0F2342] text-amber-300"
                                         }`}
                                 >
                                     {msg.role === "user" ? (
@@ -184,8 +175,8 @@ export function ParishConciergeWidget() {
                                 </div>
                                 <div
                                     className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed sm:text-sm ${msg.role === "user"
-                                            ? "rounded-tr-none bg-[#8B1E1E] text-white"
-                                            : "rounded-tl-none border border-slate-200 bg-white text-slate-800 shadow-2xs"
+                                        ? "rounded-tr-none bg-[#8B1E1E] text-white"
+                                        : "rounded-tl-none border border-slate-200 bg-white text-slate-800 shadow-2xs"
                                         }`}
                                 >
                                     {msg.role === "assistant" ? (

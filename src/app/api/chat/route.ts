@@ -1,4 +1,7 @@
+import { NextResponse } from "next/server";
 import { getGeminiClient, buildGroundedParishContext } from "@/lib/gemini";
+
+export const maxDuration = 25;
 
 export async function POST(req: Request) {
     try {
@@ -6,16 +9,16 @@ export async function POST(req: Request) {
         const ai = getGeminiClient();
 
         if (!ai) {
-            return new Response(
-                "Peace be with you! The Parish Digital Concierge is missing its GEMINI_API_KEY in .env.local.",
-                { status: 200 }
-            );
+            return NextResponse.json({
+                reply:
+                    "Peace be with you! The Parish Digital Concierge is missing its GEMINI_API_KEY in Vercel Environment Variables.",
+            });
         }
 
         const parishKnowledge = await buildGroundedParishContext();
 
         const systemInstruction = `
-You are the 24/7 Parish Digital Concierge for Holy Spirit Catholic Church, Kubwa byazhin Across, Abuja (Catholic Archdiocese of Abuja; Parish Priest: Rev. Fr. Leo Kor).
+You are the 24/7 Parish Digital Concierge for Holy Spirit Catholic Church, Azayapi / Kubwa byazhin Across, Abuja (Catholic Archdiocese of Abuja; Parish Priest: Rev. Fr. Leo Kor).
 
 STRICT GROUNDING & FORMATTING RULES:
 1. Answer ONLY using the verified parish data below and orthodox Roman Catholic teaching. Never invent Mass times, bank accounts, or dates.
@@ -36,45 +39,41 @@ ${parishKnowledge}
             parts: [{ text: m.content }],
         }));
 
-        const stream = await ai.models.generateContentStream({
-            model: "gemini-3.8-flash",
-            contents: formattedHistory,
-            config: {
-                systemInstruction,
-                temperature: 0.2,
-                thinkingConfig: { thinkingBudget: 0 }, // Instant response without reasoning delay
-            },
-        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-        const encoder = new TextEncoder();
-        const readable = new ReadableStream({
-            async start(controller) {
-                try {
-                    for await (const chunk of stream) {
-                        const text = chunk.text;
-                        if (text) {
-                            controller.enqueue(encoder.encode(text));
-                        }
-                    }
-                } catch (err) {
-                    console.error("Stream error:", err);
-                } finally {
-                    controller.close();
-                }
-            },
-        });
+        try {
+            const response = await ai.models.generateContent({
+                model: "gemini-3.8-flash",
+                contents: formattedHistory,
+                config: {
+                    systemInstruction,
+                    temperature: 0.2,
+                    thinkingConfig: { thinkingBudget: 0 },
+                    abortSignal: controller.signal,
+                },
+            });
 
-        return new Response(readable, {
-            headers: {
-                "Content-Type": "text/plain; charset=utf-8",
-                "Cache-Control": "no-cache",
-            },
-        });
+            clearTimeout(timeoutId);
+
+            return NextResponse.json({
+                reply:
+                    response.text ||
+                    "Peace be with you! How may I assist you with parish schedules or sacraments today?",
+            });
+        } catch (apiErr: any) {
+            clearTimeout(timeoutId);
+            console.error("Gemini API call error:", apiErr?.message || apiErr);
+            return NextResponse.json({
+                reply:
+                    "Peace be with you! I am momentarily busy. Please try again in a few seconds or reach the Parish Office on WhatsApp.",
+            });
+        }
     } catch (error: any) {
-        console.error("Parish Concierge detailed error:", error?.message || error);
-        return new Response(
-            "Sorry, I had a brief connection issue. Please try again or contact the Parish Office.",
-            { status: 500 }
-        );
+        console.error("Parish Concierge route error:", error?.message || error);
+        return NextResponse.json({
+            reply:
+                "Peace be with you! Unable to process that request right now. Please try again shortly.",
+        });
     }
 }
