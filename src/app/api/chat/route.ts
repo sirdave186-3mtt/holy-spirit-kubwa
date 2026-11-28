@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getGeminiClient, buildGroundedParishContext } from "@/lib/gemini";
 
-export const maxDuration = 25;
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
     try {
@@ -39,41 +39,26 @@ ${parishKnowledge}
             parts: [{ text: m.content }],
         }));
 
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        const response = await ai.models.generateContent({
+            model: "gemini-3.8-flash",
+            contents: formattedHistory,
+            config: {
+                systemInstruction,
+                temperature: 0.2,
+                thinkingConfig: { thinkingBudget: 0 },
+            },
+        });
 
-        try {
-            const response = await ai.models.generateContent({
-                model: "gemini-3.8-flash",
-                contents: formattedHistory,
-                config: {
-                    systemInstruction,
-                    temperature: 0.2,
-                    thinkingConfig: { thinkingBudget: 0 },
-                    abortSignal: controller.signal,
-                },
-            });
-
-            clearTimeout(timeoutId);
-
-            return NextResponse.json({
-                reply:
-                    response.text ||
-                    "Peace be with you! How may I assist you with parish schedules or sacraments today?",
-            });
-        } catch (apiErr: any) {
-            clearTimeout(timeoutId);
-            console.error("Gemini API call error:", apiErr?.message || apiErr);
-            return NextResponse.json({
-                reply:
-                    "Peace be with you! I am momentarily busy. Please try again in a few seconds or reach the Parish Office on WhatsApp.",
-            });
-        }
-    } catch (error: any) {
-        console.error("Parish Concierge route error:", error?.message || error);
         return NextResponse.json({
             reply:
-                "Peace be with you! Unable to process that request right now. Please try again shortly.",
+                response.text ||
+                "Peace be with you! How may I assist you with parish schedules or sacraments today?",
+        });
+    } catch (error: any) {
+        console.error("Parish Concierge error:", error?.message || error);
+        return NextResponse.json({
+            reply:
+                "Peace be with you! I am momentarily busy. Please try again in a few seconds or reach the Parish Office on WhatsApp.",
         });
     }
 }
