@@ -66,6 +66,7 @@ PARISH IDENTITY:
 - Parish Priest: ${PARISH_INFO.parishPriest}
 - Office Hours: ${PARISH_INFO.officeHours}
 - Phone: ${PARISH_INFO.phone} | WhatsApp: +${PARISH_INFO.whatsappNumber} | Email: ${PARISH_INFO.email}
+- Social Media: Facebook (${PARISH_INFO.socials.facebook}) | Instagram (${PARISH_INFO.socials.instagram}) | YouTube (${PARISH_INFO.socials.youtube})
 
 VERIFIED LITURGICAL & MASS SCHEDULES:
 ${MASS_SCHEDULES.map(

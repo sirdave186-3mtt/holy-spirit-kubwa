@@ -25,9 +25,9 @@ export const PARISH_INFO: ParishInfo = {
     mapEmbedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31514.123456789!2d7.3200!3d9.1500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e7428382315f5%3A0x8e83b6b33c3b50b5!2sKubwa%2C%20Abuja!5e0!3m2!1sen!2sng!4v1700000000000",
     socials: {
-        facebook: "https://facebook.com",
-        instagram: "https://instagram.com",
-        youtube: "https://youtube.com",
+        facebook: "https://web.facebook.com/profile.php?id=61597324255227",
+        instagram: "https://www.instagram.com/holyspiritparish.catholic/",
+        youtube: "https://www.youtube.com/channel/UCI0_532CYTZUNDLydD3q8Mw",
         whatsappGroup: "https://chat.whatsapp.com",
     },
 };
@@ -164,7 +164,7 @@ export const CLERGY_AND_LEADERSHIP: LeaderProfile[] = [
         name: "Mr. John Goje",
         role: "Catechist",
         category: "Clergy",
-        photoUrl: "/images/leadership/john-goje.jpg",
+        photoUrl: "/images/leadership/john-goje.png",
         quoteOrBio: "Guiding catechetical instruction, sacramental preparation, and pastoral outreach.",
     },
     {
@@ -188,7 +188,7 @@ export const CLERGY_AND_LEADERSHIP: LeaderProfile[] = [
         name: "Mrs. Christiana Ebonyi",
         role: "PPC Secretary",
         category: "Parish Pastoral Council",
-        photoUrl: "/images/leadership/christiana-ebonyi.jpg",
+        photoUrl: "/images/leadership/christiana-ebonyi.png",
         quoteOrBio: "Parish council administration and community communications.",
     },
     {

@@ -40,7 +40,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-[#2A0707]/90 via-[#4A0E0E]/80 to-[#2A0707]/65" />
 
                 <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
-                    <div className="max-w-2xl space-y-6">
+                    <div className="mx-auto flex max-w-3xl flex-col items-center space-y-6 text-center">
                         <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white backdrop-blur-xs">
                             <Sparkles className="h-3.5 w-3.5 text-amber-200" />
                             <span>Catholic Archdiocese of Abuja • Azayapi / Kubwa byazhin Across</span>
@@ -50,7 +50,7 @@ export default function HomePage() {
                             Welcome to Holy Spirit Catholic Church
                         </h1>
 
-                        <p className="max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+                        <p className="mx-auto max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
                             Encounter Christ in the Holy Eucharist, grow in vibrant Catholic fellowship, and serve our Kubwa community in the grace of the Holy Spirit.
                         </p>
 
@@ -60,7 +60,7 @@ export default function HomePage() {
                             <span>Sundays: 6:30 AM &amp; 8:30 AM</span>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                        <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                             <Button
                                 asChild
                                 size="lg"
