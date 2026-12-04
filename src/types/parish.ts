@@ -73,6 +73,9 @@ export interface ParishInstitution {
 export interface GivingAccount {
     id: string;
     purpose:
+    | "Tithe & Presbytery Account"
+    | "Parish Harvest Account"
+    | "Parish Project Account"
     | "Offertory & Tithe"
     | "Building & Project Fund"
     | "Harvest & Thanksgiving"

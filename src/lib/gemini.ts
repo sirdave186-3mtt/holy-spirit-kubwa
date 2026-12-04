@@ -62,7 +62,7 @@ export async function buildGroundedParishContext(): Promise<string> {
 PARISH IDENTITY:
 - Name: ${PARISH_INFO.name}
 - Location: ${PARISH_INFO.fullAddress}
-- Archdiocese: ${PARISH_INFO.archdiocese}
+- Archdiocese: ${PARISH_INFO.archdiocese} (Local Ordinary: Most Rev. Dr. Ignatius Ayau Kaigama; Auxiliary Bishop: Most Rev. Dr. Anselm Umoren; Archbishop Emeritus: John Cardinal Onaiyekan)
 - Parish Priest: ${PARISH_INFO.parishPriest}
 - Office Hours: ${PARISH_INFO.officeHours}
 - Phone: ${PARISH_INFO.phone} | WhatsApp: +${PARISH_INFO.whatsappNumber} | Email: ${PARISH_INFO.email}

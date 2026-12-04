@@ -154,7 +154,7 @@ export function GuidedMassIntentionForm() {
                                         className="h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm"
                                     >
                                         <option>6:30 AM Mass</option>
-                                        <option>8:30 AM Sunday Mass</option>
+                                        <option>9:30 AM Sunday Mass</option>
                                         <option>10:30 AM Sunday Mass</option>
                                         <option>6:00 PM Evening Mass</option>
                                     </select>

@@ -57,7 +57,7 @@ export default function HomePage() {
                         {/* Quick Sunday Mass Schedule Pill */}
                         <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#8B1E1E]/90 px-4 py-2 text-xs font-semibold text-white shadow-md backdrop-blur-xs sm:text-sm">
                             <Clock className="h-4 w-4 text-amber-200" />
-                            <span>Sundays: 6:30 AM &amp; 8:30 AM</span>
+                            <span>Sundays: 6:30 AM &amp; 9:30 AM</span>
                         </div>
 
                         <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">

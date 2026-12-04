@@ -18,7 +18,7 @@ export const PARISH_INFO: ParishInfo = {
     archdiocese: "Catholic Archdiocese of Abuja",
     parishPriest: "Rev. Fr. Leo Kor",
     introVideoYouTubeId: "dQw4w9WgXcQ", // Replace with Parish Welcome Video ID
-    officeHours: "Tuesday – Friday: 9:00 AM – 3:00 PM (Closed Mondays)",
+    officeHours: "Tuesday – Thursday: 9:00 AM – 12:00 PM & 4:00 PM – 6:00 PM",
     phone: "+234 805 565 1851",
     whatsappNumber: "2348055651851",
     email: "holyspiritparish.catholicchurch@gmail.com",
@@ -39,7 +39,7 @@ export const MASS_SCHEDULES: MassScheduleCategory[] = [
         subtitle: "Lord's Day Eucharistic Celebrations",
         items: [
             { dayOrLabel: "First Mass", time: "6:30 AM", notes: "Morning Devotion begins at 6:00 AM" },
-            { dayOrLabel: "Second Mass", time: "8:30 AM", notes: "Family & Youth Mass" },
+            { dayOrLabel: "Second Mass", time: "9:30 AM", notes: "Family & Youth Mass" },
             { dayOrLabel: "Third Mass", time: "10:30 AM", notes: "High Mass / Choir Celebration" },
             { dayOrLabel: "Evening Mass", time: "6:00 PM", notes: "Quiet Evening Liturgy" },
         ],
@@ -47,18 +47,19 @@ export const MASS_SCHEDULES: MassScheduleCategory[] = [
     {
         id: "weekday",
         category: "Weekday Masses",
-        subtitle: "Monday – Friday",
+        subtitle: "Tuesday, Wednesday & Friday",
         items: [
-            { dayOrLabel: "Monday – Friday (Morning)", time: "6:30 AM", notes: "Lauds at 6:10 AM" },
-            { dayOrLabel: "Wednesday & Friday (Evening)", time: "6:00 PM", notes: "Followed by Parish Novena" },
+            { dayOrLabel: "Tuesday, Wednesday & Friday (Evening)", time: "6:30 PM", notes: "Weekday Evening Mass" },
+            { dayOrLabel: "First Tuesday of the Month", time: "6:30 PM", notes: "Incense Mass and Psalms" },
+            { dayOrLabel: "Wednesday Evening Mass", time: "6:30 PM", notes: "Mass for the Sick and Needy, followed immediately by Eucharistic Adoration" },
         ],
     },
     {
         id: "saturday",
         category: "Saturday",
         items: [
-            { dayOrLabel: "Morning Mass", time: "7:00 AM", notes: "Votive Mass of the Blessed Virgin Mary" },
-            { dayOrLabel: "Infant Baptism", time: "8:30 AM", notes: "1st & 3rd Saturdays (Pre-registration required)" },
+            { dayOrLabel: "Benediction, Morning Mass & Confession", time: "7:00 AM", notes: "Starts at 7:00 AM with Benediction, followed immediately by Morning Mass, then Confession right after Mass" },
+            { dayOrLabel: "Infant Baptism", time: "1st Saturday Monthly", notes: "Every 1st Saturday of the month (Pre-registration required)" },
         ],
     },
     {
@@ -75,7 +76,8 @@ export const MASS_SCHEDULES: MassScheduleCategory[] = [
         category: "Holy Days & Devotions",
         items: [
             { dayOrLabel: "Holy Days of Obligation", time: "6:30 AM & 6:00 PM", notes: "Check weekly bulletin for solemnity adjustments" },
-            { dayOrLabel: "Novena to the Holy Spirit", time: "Fridays 5:30 PM" },
+            { dayOrLabel: "Catechism Classes", time: "Saturdays & Sundays, 4:00 PM – 6:00 PM" },
+            { dayOrLabel: "Laity Council Meeting", time: "Every 2nd Sunday", notes: "After the first Morning Mass" },
             { dayOrLabel: "Block Rosary Crusade", time: "Daily 6:30 PM", notes: "Across designated Kubwa byazhin zones" },
         ],
     },
@@ -92,7 +94,7 @@ export const SACRAMENT_GUIDES: SacramentGuide[] = [
             "Godparents must be confirmed, practicing Catholics in good standing.",
             "Completion of the mandatory pre-baptismal instruction class.",
         ],
-        scheduleNote: "Baptisms hold on the 1st and 3rd Saturdays of every month at 8:30 AM. Register at the Parish Office at least 2 weeks prior.",
+        scheduleNote: "Baptisms hold on the 1st Saturday of every month. Register at the Parish Office at least 2 weeks prior.",
     },
     {
         slug: "communion",
@@ -500,36 +502,28 @@ export const INSTITUTIONS_AND_OUTSTATIONS: ParishInstitution[] = [
 
 export const GIVING_ACCOUNTS: GivingAccount[] = [
     {
-        id: "offertory",
-        purpose: "Offertory & Tithe",
-        description: "Sunday collections, monthly tithes, and general parish upkeep.",
-        bankName: "Bank Details Updating (Parish Confirmation)",
-        accountName: "Holy Spirit Catholic Church Kubwa",
-        accountNumber: "0000000001",
-    },
-    {
-        id: "building",
-        purpose: "Building & Project Fund",
-        description: "Support ongoing church construction, seating, and parish hall development.",
-        bankName: "Bank Details Updating (Parish Confirmation)",
-        accountName: "Holy Spirit Catholic Church - Project",
-        accountNumber: "0000000002",
+        id: "tithe-presbytery",
+        purpose: "Tithe & Presbytery Account",
+        description: "Sunday collections, monthly tithes, and presbytery upkeep.",
+        bankName: "Zenith Bank",
+        accountName: "Holy Spirit Catholic Church",
+        accountNumber: "1219643509",
     },
     {
         id: "harvest",
-        purpose: "Harvest & Thanksgiving",
-        description: "Annual Harvest Bazaar, family thanksgiving, and special bazaar levies.",
-        bankName: "Bank Details Updating (Parish Confirmation)",
-        accountName: "Holy Spirit Catholic Church - Harvest",
-        accountNumber: "0000000003",
+        purpose: "Parish Harvest Account",
+        description: "Annual Harvest Bazaar, family thanksgiving, and special harvest levies.",
+        bankName: "First Bank",
+        accountName: "Holy Spirit Catholic Church",
+        accountNumber: "2040624112",
     },
     {
-        id: "stipends",
-        purpose: "Mass Stipends & Intentions",
-        description: "Offerings for booked Holy Masses (Thanksgiving, Repose of Soul, Special Intentions).",
-        bankName: "Bank Details Updating (Parish Confirmation)",
-        accountName: "Holy Spirit Catholic Church - Mass Stipends",
-        accountNumber: "0000000004",
+        id: "project",
+        purpose: "Parish Project Account",
+        description: "Support ongoing church construction, seating, and parish development.",
+        bankName: "FCMB Bank",
+        accountName: "Holy Spirit Catholic Church",
+        accountNumber: "8293214019",
     },
 ];
 
