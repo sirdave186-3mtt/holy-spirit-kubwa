@@ -17,7 +17,7 @@ export function SacramentTabs({ sacraments }: SacramentTabsProps) {
                     <TabsTrigger
                         key={sac.slug}
                         value={sac.slug}
-                        className="rounded-lg px-3.5 py-2 text-xs font-semibold data-[state=active]:bg-[#1B365D] data-[state=active]:text-white sm:text-sm"
+                        className="rounded-lg px-3.5 py-2 text-xs font-semibold data-[state=active]:bg-[#8B1E1E] data-[state=active]:text-white sm:text-sm"
                     >
                         {sac.title.replace("Infant & Child ", "").replace(" (Adult Initiation)", "")}
                     </TabsTrigger>
@@ -28,7 +28,7 @@ export function SacramentTabs({ sacraments }: SacramentTabsProps) {
                 <TabsContent key={sac.slug} value={sac.slug}>
                     <Card className="border-slate-200 bg-white shadow-xs">
                         <CardHeader className="border-b border-slate-100 pb-4">
-                            <CardTitle className="text-xl text-[#1B365D]">{sac.title}</CardTitle>
+                            <CardTitle className="text-xl text-[#8B1E1E]">{sac.title}</CardTitle>
                             <CardDescription className="text-sm text-slate-600">
                                 {sac.summary}
                             </CardDescription>

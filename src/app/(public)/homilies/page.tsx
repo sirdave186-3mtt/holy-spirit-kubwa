@@ -12,10 +12,10 @@ export default function HomiliesPage() {
     return (
         <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
             <div className="space-y-3 border-b border-slate-200 pb-6">
-                <Badge className="bg-[#0F2342]/10 text-[#0F2342] hover:bg-[#0F2342]/10">
+                <Badge className="bg-[#8B1E1E]/10 text-[#8B1E1E] hover:bg-[#8B1E1E]/10">
                     Word of God & Reflection
                 </Badge>
-                <h1 className="text-3xl font-extrabold tracking-tight text-[#0F2342] sm:text-4xl">
+                <h1 className="text-3xl font-extrabold tracking-tight text-[#8B1E1E] sm:text-4xl">
                     Sunday Homilies & Reflections
                 </h1>
                 <p className="max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -39,9 +39,9 @@ export default function HomiliesPage() {
                             ) : (
                                 <button
                                     onClick={() => setActiveVideoId(homily.id)}
-                                    className="group flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F2342] to-[#1D3E70] p-6 text-center text-white"
+                                    className="group flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#8B1E1E] to-[#1D3E70] p-6 text-center text-white"
                                 >
-                                    <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-amber-400 text-[#0F2342] shadow-lg transition-transform group-hover:scale-110">
+                                    <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-amber-400 text-[#8B1E1E] shadow-lg transition-transform group-hover:scale-110">
                                         <Play className="ml-0.5 h-6 w-6 fill-current" />
                                     </div>
                                     <span className="text-sm font-bold">{homily.liturgicalSunday}</span>
@@ -55,7 +55,7 @@ export default function HomiliesPage() {
                                 <span>{homily.date}</span>
                                 <span className="font-semibold text-[#8B1E1E]">{homily.preacher}</span>
                             </div>
-                            <CardTitle className="pt-1 text-xl font-bold text-[#0F2342]">
+                            <CardTitle className="pt-1 text-xl font-bold text-[#8B1E1E]">
                                 {homily.title}
                             </CardTitle>
                         </CardHeader>
@@ -69,7 +69,7 @@ export default function HomiliesPage() {
                                 <ul className="space-y-2 text-sm text-slate-700">
                                     {homily.aiTakeaways.map((point, idx) => (
                                         <li key={idx} className="flex items-start gap-2">
-                                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F2342]" />
+                                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B1E1E]" />
                                             <span>{point}</span>
                                         </li>
                                     ))}

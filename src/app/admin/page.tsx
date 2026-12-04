@@ -125,13 +125,13 @@ export default function ParishAdminPage() {
 
     if (!unlocked) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-[#0F2342] px-4">
+            <div className="flex min-h-screen items-center justify-center bg-[#8B1E1E] px-4">
                 <Card className="w-full max-w-md border-0 shadow-2xl">
                     <CardHeader className="text-center">
                         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#8B1E1E] text-white">
                             <Lock className="h-6 w-6" />
                         </div>
-                        <CardTitle className="text-2xl font-extrabold text-[#0F2342]">
+                        <CardTitle className="text-2xl font-extrabold text-[#8B1E1E]">
                             Parish Communications Portal
                         </CardTitle>
                         <CardDescription>
@@ -153,7 +153,7 @@ export default function ParishAdminPage() {
                                     className="mt-1.5 text-center text-lg tracking-widest"
                                 />
                             </div>
-                            <Button type="submit" className="w-full rounded-full bg-[#0F2342] text-white">
+                            <Button type="submit" className="w-full rounded-full bg-[#8B1E1E] text-white">
                                 Access Dashboard
                             </Button>
                             <div className="text-center">
@@ -171,7 +171,7 @@ export default function ParishAdminPage() {
     return (
         <div className="min-h-screen bg-[#F8FAFC] pb-16">
             {/* Admin Top Bar */}
-            <header className="border-b border-slate-200 bg-[#0F2342] px-4 py-4 text-white sm:px-6">
+            <header className="border-b border-slate-200 bg-[#8B1E1E] px-4 py-4 text-white sm:px-6">
                 <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#8B1E1E]">
@@ -223,7 +223,7 @@ export default function ParishAdminPage() {
                             aria-selected={activeTab === "intentions"}
                             onClick={() => setActiveTab("intentions")}
                             className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "intentions"
-                                ? "bg-[#0F2342] text-white shadow-xs"
+                                ? "bg-[#8B1E1E] text-white shadow-xs"
                                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                 }`}
                         >
@@ -237,7 +237,7 @@ export default function ParishAdminPage() {
                             aria-selected={activeTab === "bulletin"}
                             onClick={() => setActiveTab("bulletin")}
                             className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "bulletin"
-                                ? "bg-[#0F2342] text-white shadow-xs"
+                                ? "bg-[#8B1E1E] text-white shadow-xs"
                                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                 }`}
                         >
@@ -251,7 +251,7 @@ export default function ParishAdminPage() {
                             aria-selected={activeTab === "homilies"}
                             onClick={() => setActiveTab("homilies")}
                             className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition-all sm:text-sm ${activeTab === "homilies"
-                                ? "bg-[#0F2342] text-white shadow-xs"
+                                ? "bg-[#8B1E1E] text-white shadow-xs"
                                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                 }`}
                         >
@@ -264,7 +264,7 @@ export default function ParishAdminPage() {
                     {activeTab === "intentions" && (
                         <Card>
                             <CardHeader>
-                                <CardTitle className="text-lg text-[#0F2342]">
+                                <CardTitle className="text-lg text-[#8B1E1E]">
                                     Submitted Mass Intentions
                                 </CardTitle>
                                 <CardDescription>
@@ -282,7 +282,7 @@ export default function ParishAdminPage() {
                                         >
                                             <div className="space-y-1">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <Badge className="bg-[#0F2342] text-white">
+                                                    <Badge className="bg-[#8B1E1E] text-white">
                                                         {item.preferred_date} • {item.preferred_mass_time}
                                                     </Badge>
                                                     <Badge variant="outline">{item.intention_type}</Badge>
@@ -326,7 +326,7 @@ export default function ParishAdminPage() {
                     {activeTab === "bulletin" && (
                         <Card>
                             <CardHeader>
-                                <CardTitle className="flex items-center gap-2 text-lg text-[#0F2342]">
+                                <CardTitle className="flex items-center gap-2 text-lg text-[#8B1E1E]">
                                     <Sparkles className="h-5 w-5 shrink-0 text-[#8B1E1E]" />
                                     <span>Upload Weekly Bulletin PDF</span>
                                 </CardTitle>
@@ -392,7 +392,7 @@ export default function ParishAdminPage() {
                     {activeTab === "homilies" && (
                         <Card>
                             <CardHeader>
-                                <CardTitle className="flex items-center gap-2 text-lg text-[#0F2342]">
+                                <CardTitle className="flex items-center gap-2 text-lg text-[#8B1E1E]">
                                     <Sparkles className="h-5 w-5 shrink-0 text-[#8B1E1E]" />
                                     <span>Publish Sunday Homily</span>
                                 </CardTitle>
@@ -432,7 +432,7 @@ export default function ParishAdminPage() {
                                     <Button
                                         type="submit"
                                         disabled={summarizing}
-                                        className="w-full rounded-full bg-[#0F2342] text-white sm:w-auto"
+                                        className="w-full rounded-full bg-[#8B1E1E] text-white sm:w-auto"
                                     >
                                         {summarizing ? (
                                             <>
@@ -447,7 +447,7 @@ export default function ParishAdminPage() {
 
                                 {generatedTakeaways.length > 0 && (
                                     <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                                        <p className="mb-2 text-xs font-bold uppercase text-[#0F2342]">
+                                        <p className="mb-2 text-xs font-bold uppercase text-[#8B1E1E]">
                                             Generated 3-Bullet Spiritual Takeaways:
                                         </p>
                                         <ul className="space-y-1.5 text-sm text-slate-700">

@@ -18,10 +18,10 @@ export default function ContactPage() {
     return (
         <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
             <div className="space-y-3 border-b border-slate-200 pb-6">
-                <Badge className="bg-[#0F2342]/10 text-[#0F2342] hover:bg-[#0F2342]/10">
+                <Badge className="bg-[#8B1E1E]/10 text-[#8B1E1E] hover:bg-[#8B1E1E]/10">
                     Visit & Connect
                 </Badge>
-                <h1 className="text-3xl font-extrabold tracking-tight text-[#0F2342] sm:text-4xl">
+                <h1 className="text-3xl font-extrabold tracking-tight text-[#8B1E1E] sm:text-4xl">
                     Contact & Parish Location
                 </h1>
                 <p className="max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -34,7 +34,7 @@ export default function ContactPage() {
                 <div className="space-y-5 lg:col-span-5">
                     <Card className="border-slate-200/90 bg-white shadow-sm">
                         <CardHeader>
-                            <CardTitle className="text-lg font-bold text-[#0F2342]">
+                            <CardTitle className="text-lg font-bold text-[#8B1E1E]">
                                 Parish Office Information
                             </CardTitle>
                         </CardHeader>
@@ -85,7 +85,7 @@ export default function ContactPage() {
                     {/* Official Social Channels */}
                     <Card className="border-slate-200/90 bg-white shadow-sm">
                         <CardHeader className="pb-3">
-                            <CardTitle className="text-base font-bold text-[#0F2342]">
+                            <CardTitle className="text-base font-bold text-[#8B1E1E]">
                                 Official Parish Channels
                             </CardTitle>
                         </CardHeader>
@@ -101,7 +101,7 @@ export default function ContactPage() {
                                     href={social.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 text-slate-700 hover:border-[#0F2342] hover:text-[#0F2342]"
+                                    className="flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 text-slate-700 hover:border-[#8B1E1E] hover:text-[#8B1E1E]"
                                 >
                                     <span>{social.name}</span>
                                     <ExternalLink className="h-3.5 w-3.5 opacity-60" />

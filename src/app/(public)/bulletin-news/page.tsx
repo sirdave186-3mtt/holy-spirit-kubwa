@@ -17,7 +17,7 @@ export default function BulletinNewsPage() {
                 <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100">
                     Parish Communications
                 </Badge>
-                <h1 className="text-3xl font-extrabold tracking-tight text-[#0F2342] sm:text-4xl">
+                <h1 className="text-3xl font-extrabold tracking-tight text-[#8B1E1E] sm:text-4xl">
                     Weekly Bulletin, News & Events
                 </h1>
                 <p className="max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -27,7 +27,7 @@ export default function BulletinNewsPage() {
 
             {/* Weekly Bulletins Archive */}
             <section className="space-y-5">
-                <h2 className="text-xl font-bold text-[#0F2342]">Downloadable Weekly Bulletins</h2>
+                <h2 className="text-xl font-bold text-[#8B1E1E]">Downloadable Weekly Bulletins</h2>
                 <div className="grid gap-6">
                     {BULLETINS.map((bulletin) => (
                         <Card key={bulletin.id} className="border-slate-200/90 bg-white shadow-sm">
@@ -36,11 +36,11 @@ export default function BulletinNewsPage() {
                                     <span className="text-xs font-semibold text-[#8B1E1E]">
                                         {bulletin.sundayDate}
                                     </span>
-                                    <CardTitle className="mt-1 text-xl font-bold text-[#0F2342]">
+                                    <CardTitle className="mt-1 text-xl font-bold text-[#8B1E1E]">
                                         {bulletin.title}
                                     </CardTitle>
                                 </div>
-                                <Button asChild className="w-fit rounded-full bg-[#0F2342] text-white">
+                                <Button asChild className="w-fit rounded-full bg-[#8B1E1E] text-white">
                                     <a href={bulletin.pdfUrl} download>
                                         <FileDown className="mr-2 h-4 w-4" />
                                         Download PDF Bulletin
@@ -72,7 +72,7 @@ export default function BulletinNewsPage() {
             <section className="grid gap-6 md:grid-cols-2">
                 <Card className="border-slate-200/90 bg-white">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-lg text-[#0F2342]">
+                        <CardTitle className="flex items-center gap-2 text-lg text-[#8B1E1E]">
                             <CalendarDays className="h-5 w-5 text-[#8B1E1E]" />
                             Upcoming Feast Days & Harvest Updates
                         </CardTitle>
@@ -89,7 +89,7 @@ export default function BulletinNewsPage() {
 
                 <Card className="border-slate-200/90 bg-white">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-lg text-[#0F2342]">
+                        <CardTitle className="flex items-center gap-2 text-lg text-[#8B1E1E]">
                             <ImageIcon className="h-5 w-5 text-[#8B1E1E]" />
                             Parish Photo Gallery
                         </CardTitle>

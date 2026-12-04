@@ -24,7 +24,7 @@ export function BankCopyCard({ account }: { account: GivingAccount }) {
                         {account.bankName}
                     </span>
                 </div>
-                <CardTitle className="pt-1 text-lg font-bold text-[#0F2342]">
+                <CardTitle className="pt-1 text-lg font-bold text-[#8B1E1E]">
                     {account.purpose}
                 </CardTitle>
                 <p className="text-xs leading-relaxed text-slate-600">{account.description}</p>
@@ -42,7 +42,7 @@ export function BankCopyCard({ account }: { account: GivingAccount }) {
                             <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
                                 Account Number
                             </p>
-                            <p className="font-mono text-lg font-extrabold tracking-wider text-[#0F2342]">
+                            <p className="font-mono text-lg font-extrabold tracking-wider text-[#8B1E1E]">
                                 {account.accountNumber}
                             </p>
                         </div>
@@ -53,7 +53,7 @@ export function BankCopyCard({ account }: { account: GivingAccount }) {
                             onClick={handleCopy}
                             className={`rounded-full px-4 text-xs font-semibold transition-all ${copied
                                     ? "bg-emerald-600 text-white hover:bg-emerald-600"
-                                    : "bg-[#0F2342] text-white hover:bg-[#1A3866]"
+                                    : "bg-[#8B1E1E] text-white hover:bg-[#1A3866]"
                                 }`}
                         >
                             {copied ? (

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { getSupabaseAdmin } from "@/lib/supabase/server";
+import { createClient } from "@supabase/supabase-js";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
     const authHeader = req.headers.get("authorization");
@@ -10,22 +12,35 @@ export async function GET(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const supabase = getSupabaseAdmin();
-    if (!supabase) {
-        return NextResponse.json({ ok: true, status: "No Supabase keys configured" });
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseKey =
+        process.env.SUPABASE_SERVICE_ROLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !supabaseKey) {
+        return NextResponse.json(
+            { ok: false, error: "Missing Supabase credentials" },
+            { status: 500 }
+        );
     }
 
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
     const { error } = await supabase
-        .from("mass_intentions")
-        .select("id")
-        .limit(1);
+        .from("bulletins")
+        .select("id", { count: "exact", head: true });
 
     if (error) {
-        return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+        console.error("Supabase keep-alive error:", error.message);
+        return NextResponse.json(
+            { ok: false, error: error.message },
+            { status: 500 }
+        );
     }
 
     return NextResponse.json({
         ok: true,
-        pingedAt: new Date().toISOString(),
+        message: "Supabase keep-alive ping succeeded",
+        timestamp: new Date().toISOString(),
     });
 }

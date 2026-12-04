@@ -35,7 +35,7 @@ export function MassScheduleAccordion({
                 >
                     <AccordionTrigger className="py-4 text-left hover:no-underline">
                         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
-                            <span className="text-base font-bold text-[#1B365D] sm:text-lg">
+                            <span className="text-base font-bold text-[#8B1E1E] sm:text-lg">
                                 {group.category}
                             </span>
                             {group.subtitle && (
@@ -65,7 +65,7 @@ export function MassScheduleAccordion({
                                     </div>
                                     <Badge
                                         variant="secondary"
-                                        className="w-fit bg-[#1B365D]/10 px-3 py-1 text-xs font-bold text-[#1B365D] sm:text-sm"
+                                        className="w-fit bg-[#8B1E1E]/10 px-3 py-1 text-xs font-bold text-[#8B1E1E] sm:text-sm"
                                     >
                                         <Clock className="mr-1.5 h-3.5 w-3.5" />
                                         {item.time}

@@ -65,7 +65,7 @@ export default function GroupsSocietiesPage() {
                                 type="button"
                                 onClick={() => setSelectedCategory(category)}
                                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${selectedCategory === category
-                                        ? "bg-[#0F2342] text-white"
+                                        ? "bg-[#8B1E1E] text-white"
                                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                                     }`}
                             >
@@ -91,7 +91,7 @@ export default function GroupsSocietiesPage() {
                                         #{group.id}
                                     </span>
                                 </div>
-                                <CardTitle className="pt-2 text-base font-bold leading-snug text-[#0F2342]">
+                                <CardTitle className="pt-2 text-base font-bold leading-snug text-[#8B1E1E]">
                                     {group.name}
                                 </CardTitle>
                                 <p className="text-xs leading-relaxed text-slate-600">

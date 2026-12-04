@@ -23,7 +23,7 @@ export default function InstitutionsPage() {
                     </Badge>
                     <span className="text-xs text-slate-500">{PARISH_INFO.locationTag}</span>
                 </div>
-                <h1 className="text-3xl font-extrabold tracking-tight text-[#1B365D] sm:text-4xl">
+                <h1 className="text-3xl font-extrabold tracking-tight text-[#8B1E1E] sm:text-4xl">
                     Parish Institutions & Outstations
                 </h1>
                 <p className="max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -44,7 +44,7 @@ export default function InstitutionsPage() {
                                     {item.status}
                                 </Badge>
                             </div>
-                            <CardTitle className="pt-2 text-lg text-[#1B365D]">
+                            <CardTitle className="pt-2 text-lg text-[#8B1E1E]">
                                 {item.name}
                             </CardTitle>
                         </CardHeader>
@@ -60,11 +60,11 @@ export default function InstitutionsPage() {
             {/* Notice Banner */}
             <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1B365D]/10 text-[#1B365D]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#8B1E1E]/10 text-[#8B1E1E]">
                         <Building2 className="h-5 w-5" />
                     </div>
                     <div>
-                        <h3 className="font-bold text-[#1B365D]">
+                        <h3 className="font-bold text-[#8B1E1E]">
                             Need Immediate Information on Outstations or Adoration?
                         </h3>
                         <p className="text-sm text-slate-600">

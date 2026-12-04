@@ -20,7 +20,7 @@ export default function GivingPage() {
                 <Badge className="bg-[#8B1E1E]/10 text-[#8B1E1E] hover:bg-[#8B1E1E]/10">
                     Stewardship & Generosity
                 </Badge>
-                <h1 className="text-3xl font-extrabold tracking-tight text-[#0F2342] sm:text-4xl">
+                <h1 className="text-3xl font-extrabold tracking-tight text-[#8B1E1E] sm:text-4xl">
                     Parish Support & Mass Intentions
                 </h1>
                 <p className="max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -31,7 +31,7 @@ export default function GivingPage() {
             {/* Official Parish Bank Accounts */}
             <section className="space-y-5">
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                    <h2 className="text-xl font-bold text-[#0F2342]">
+                    <h2 className="text-xl font-bold text-[#8B1E1E]">
                         Official Parish Bank Accounts
                     </h2>
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
@@ -49,7 +49,7 @@ export default function GivingPage() {
                 {/* Modular Paystack Gateway Slot (Ready when Parish activates online card payments) */}
                 {enablePaystack && (
                     <div className="rounded-2xl border border-slate-200 bg-white p-6">
-                        <div className="flex items-center gap-2 text-sm font-bold text-[#0F2342]">
+                        <div className="flex items-center gap-2 text-sm font-bold text-[#8B1E1E]">
                             <CreditCard className="h-4 w-4 text-[#8B1E1E]" />
                             Online Card / USSD Giving (Paystack)
                         </div>
@@ -60,11 +60,11 @@ export default function GivingPage() {
             {/* Guided Mass Intention Request Section */}
             <section id="mass-intention" className="mx-auto max-w-3xl scroll-mt-24 space-y-4 pt-2">
                 <div className="text-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F2342]/10 px-3 py-1 text-xs font-bold text-[#0F2342]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B1E1E]/10 px-3 py-1 text-xs font-bold text-[#8B1E1E]">
                         <HeartHandshake className="h-3.5 w-3.5" />
                         Eucharistic Offerings
                     </span>
-                    <h2 className="mt-2 text-2xl font-extrabold text-[#0F2342]">
+                    <h2 className="mt-2 text-2xl font-extrabold text-[#8B1E1E]">
                         Book a Holy Mass Intention
                     </h2>
                     <p className="mt-1 text-sm text-slate-600">

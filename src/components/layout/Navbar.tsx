@@ -30,7 +30,7 @@ export function Navbar() {
     return (
         <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
             {/* Slim Archdiocesan Top Bar */}
-            <div className="bg-[#0F2342] px-4 py-1.5 text-[11px] tracking-wide text-slate-300 sm:text-xs">
+            <div className="bg-[#8B1E1E] px-4 py-1.5 text-[11px] tracking-wide text-slate-300 sm:text-xs">
                 <div className="mx-auto flex max-w-7xl items-center justify-between">
                     <span className="truncate">
                         {PARISH_INFO.archdiocese} • <span className="text-white font-medium">Kubwa byazhin Across, Abuja</span>
@@ -49,7 +49,7 @@ export function Navbar() {
                         <Cross className="h-5 w-5" />
                     </div>
                     <div>
-                        <span className="block whitespace-nowrap text-base font-extrabold tracking-tight text-[#0F2342] sm:text-lg">
+                        <span className="block whitespace-nowrap text-base font-extrabold tracking-tight text-[#8B1E1E] sm:text-lg">
                             Holy Spirit Catholic Church
                         </span>
                         <span className="block whitespace-nowrap text-[11px] font-medium text-slate-500">
@@ -63,8 +63,8 @@ export function Navbar() {
                     <Link
                         href="/"
                         className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all ${isActive("/")
-                            ? "bg-[#0F2342]/5 text-[#8B1E1E] font-semibold"
-                            : "text-slate-600 hover:bg-slate-100/80 hover:text-[#0F2342]"
+                            ? "bg-[#8B1E1E]/5 text-[#8B1E1E] font-semibold"
+                            : "text-slate-600 hover:bg-slate-100/80 hover:text-[#8B1E1E]"
                             }`}
                     >
                         Home
@@ -73,8 +73,8 @@ export function Navbar() {
                     <Link
                         href="/mass-times"
                         className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all ${isActive("/mass-times")
-                            ? "bg-[#0F2342]/5 text-[#8B1E1E] font-semibold"
-                            : "text-slate-600 hover:bg-slate-100/80 hover:text-[#0F2342]"
+                            ? "bg-[#8B1E1E]/5 text-[#8B1E1E] font-semibold"
+                            : "text-slate-600 hover:bg-slate-100/80 hover:text-[#8B1E1E]"
                             }`}
                     >
                         Mass & Sacraments
@@ -88,7 +88,7 @@ export function Navbar() {
                     >
                         <button
                             onClick={() => setOpenDropdown(openDropdown === "parish" ? null : "parish")}
-                            className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100/80 hover:text-[#0F2342]"
+                            className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100/80 hover:text-[#8B1E1E]"
                         >
                             Parish Life
                             <ChevronDown className="h-3.5 w-3.5 opacity-70" />
@@ -100,7 +100,7 @@ export function Navbar() {
                                     <Link
                                         href="/about"
                                         onClick={() => setOpenDropdown(null)}
-                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0F2342]"
+                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#8B1E1E]"
                                     >
                                         <BookOpen className="h-4 w-4 text-[#8B1E1E]" />
                                         <span>About the Parish</span>
@@ -108,7 +108,7 @@ export function Navbar() {
                                     <Link
                                         href="/clergy"
                                         onClick={() => setOpenDropdown(null)}
-                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0F2342]"
+                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#8B1E1E]"
                                     >
                                         <UserCheck className="h-4 w-4 text-[#8B1E1E]" />
                                         <span>Clergy & Pastoral Council</span>
@@ -116,7 +116,7 @@ export function Navbar() {
                                     <Link
                                         href="/groups-societies"
                                         onClick={() => setOpenDropdown(null)}
-                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0F2342]"
+                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#8B1E1E]"
                                     >
                                         <Users className="h-4 w-4 text-[#8B1E1E]" />
                                         <span>Groups & Societies</span>
@@ -124,7 +124,7 @@ export function Navbar() {
                                     <Link
                                         href="/institutions"
                                         onClick={() => setOpenDropdown(null)}
-                                        className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0F2342]"
+                                        className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#8B1E1E]"
                                     >
                                         <span className="flex items-center gap-2.5">
                                             <Building2 className="h-4 w-4 text-[#8B1E1E]" />
@@ -147,7 +147,7 @@ export function Navbar() {
                     >
                         <button
                             onClick={() => setOpenDropdown(openDropdown === "media" ? null : "media")}
-                            className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100/80 hover:text-[#0F2342]"
+                            className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition-all hover:bg-slate-100/80 hover:text-[#8B1E1E]"
                         >
                             Homilies & Bulletin
                             <ChevronDown className="h-3.5 w-3.5 opacity-70" />
@@ -159,17 +159,17 @@ export function Navbar() {
                                     <Link
                                         href="/homilies"
                                         onClick={() => setOpenDropdown(null)}
-                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0F2342]"
+                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#8B1E1E]"
                                     >
-                                        <BookOpen className="h-4 w-4 text-[#0F2342]" />
+                                        <BookOpen className="h-4 w-4 text-[#8B1E1E]" />
                                         <span>Sunday Homilies</span>
                                     </Link>
                                     <Link
                                         href="/bulletin-news"
                                         onClick={() => setOpenDropdown(null)}
-                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0F2342]"
+                                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#8B1E1E]"
                                     >
-                                        <FileText className="h-4 w-4 text-[#0F2342]" />
+                                        <FileText className="h-4 w-4 text-[#8B1E1E]" />
                                         <span>Weekly Bulletin & News</span>
                                     </Link>
                                 </div>
@@ -180,8 +180,8 @@ export function Navbar() {
                     <Link
                         href="/contact"
                         className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all ${isActive("/contact")
-                            ? "bg-[#0F2342]/5 text-[#8B1E1E] font-semibold"
-                            : "text-slate-600 hover:bg-slate-100/80 hover:text-[#0F2342]"
+                            ? "bg-[#8B1E1E]/5 text-[#8B1E1E] font-semibold"
+                            : "text-slate-600 hover:bg-slate-100/80 hover:text-[#8B1E1E]"
                             }`}
                     >
                         Contact
@@ -241,7 +241,7 @@ export function Navbar() {
                         ))}
                     </div>
                     <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-4">
-                        <Button asChild variant="outline" className="w-full rounded-full border-[#0F2342] text-[#0F2342]">
+                        <Button asChild variant="outline" className="w-full rounded-full border-[#8B1E1E] text-[#8B1E1E]">
                             <Link href="/mass-times" onClick={() => setMobileOpen(false)}>
                                 <Clock className="mr-1.5 h-4 w-4" />
                                 Mass Times

@@ -4,7 +4,7 @@ import { PARISH_INFO } from "@/data/parish-placeholders";
 
 export function Footer() {
     return (
-        <footer className="border-t border-slate-200 bg-[#0F2342] text-slate-200">
+        <footer className="border-t border-slate-200 bg-[#8B1E1E] text-slate-200">
             <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
                 {/* Brand */}
                 <div className="space-y-3">

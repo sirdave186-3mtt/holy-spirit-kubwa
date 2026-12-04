@@ -18,10 +18,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6 sm:py-14">
             {/* Header */}
             <div className="space-y-3 border-b border-slate-200 pb-6">
-                <Badge className="bg-[#1B365D]/10 text-[#1B365D] hover:bg-[#1B365D]/10">
+                <Badge className="bg-[#8B1E1E]/10 text-[#8B1E1E] hover:bg-[#8B1E1E]/10">
                     {PARISH_INFO.archdiocese}
                 </Badge>
-                <h1 className="text-3xl font-extrabold tracking-tight text-[#1B365D] sm:text-4xl">
+                <h1 className="text-3xl font-extrabold tracking-tight text-[#8B1E1E] sm:text-4xl">
                     About {PARISH_INFO.name}
                 </h1>
                 <p className="max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -36,7 +36,7 @@ export default function AboutPage() {
                         <Church className="h-4 w-4" />
                         Our Story & Heritage
                     </div>
-                    <h2 className="text-2xl font-bold text-[#1B365D]">
+                    <h2 className="text-2xl font-bold text-[#8B1E1E]">
                         Growing Together in Faith at Kubwa byazhin Across
                     </h2>
                     <div className="space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -56,7 +56,7 @@ export default function AboutPage() {
                 <div className="space-y-4 lg:col-span-5">
                     <Card className="border-slate-200 bg-white">
                         <CardHeader className="pb-2">
-                            <CardTitle className="flex items-center gap-2 text-lg text-[#1B365D]">
+                            <CardTitle className="flex items-center gap-2 text-lg text-[#8B1E1E]">
                                 <Target className="h-5 w-5 text-[#7A1C1C]" />
                                 Our Mission
                             </CardTitle>
@@ -68,7 +68,7 @@ export default function AboutPage() {
 
                     <Card className="border-slate-200 bg-white">
                         <CardHeader className="pb-2">
-                            <CardTitle className="flex items-center gap-2 text-lg text-[#1B365D]">
+                            <CardTitle className="flex items-center gap-2 text-lg text-[#8B1E1E]">
                                 <Eye className="h-5 w-5 text-[#7A1C1C]" />
                                 Our Vision
                             </CardTitle>
@@ -78,7 +78,7 @@ export default function AboutPage() {
                         </CardContent>
                     </Card>
 
-                    <Card className="border-slate-200 bg-[#1B365D] text-white">
+                    <Card className="border-slate-200 bg-[#8B1E1E] text-white">
                         <CardHeader className="pb-2">
                             <CardTitle className="flex items-center gap-2 text-base">
                                 <ShieldCheck className="h-5 w-5 text-amber-300" />
@@ -100,14 +100,14 @@ export default function AboutPage() {
                             <Users className="h-4 w-4" />
                             Pastoral Governance
                         </div>
-                        <h2 className="text-2xl font-bold text-[#1B365D]">
+                        <h2 className="text-2xl font-bold text-[#8B1E1E]">
                             Clergy & Parish Pastoral Council
                         </h2>
                         <p className="max-w-xl text-sm text-slate-600">
                             Led by <strong>{parishPriest.name}</strong> ({parishPriest.role}) alongside our Parish Pastoral Council (PPC) and Laity leadership.
                         </p>
                     </div>
-                    <Button asChild className="bg-[#1B365D] text-white hover:bg-[#132744]">
+                    <Button asChild className="bg-[#8B1E1E] text-white hover:bg-[#132744]">
                         <Link href="/clergy">
                             Meet Our Clergy & PPC <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>

@@ -27,7 +27,7 @@ function FormattedMessage({ text }: { text: string }) {
         return parts.map((part, i) => {
             if (part.startsWith("**") && part.endsWith("**")) {
                 return (
-                    <strong key={i} className="font-semibold text-[#0F2342]">
+                    <strong key={i} className="font-semibold text-[#8B1E1E]">
                         {part.slice(2, -2)}
                     </strong>
                 );
@@ -122,7 +122,7 @@ export function ParishConciergeWidget() {
                 <button
                     onClick={() => setOpen(true)}
                     aria-label="Open Parish Digital Concierge"
-                    className="fixed bottom-18 right-5 z-40 flex items-center gap-2 rounded-full bg-[#0F2342] px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-slate-950/25 ring-1 ring-amber-300/30 transition-all hover:-translate-y-0.5 hover:bg-[#193663] sm:text-sm"
+                    className="fixed bottom-18 right-5 z-40 flex items-center gap-2 rounded-full bg-[#8B1E1E] px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-slate-950/25 ring-1 ring-amber-300/30 transition-all hover:-translate-y-0.5 hover:bg-[#6E1616] sm:text-sm"
                 >
                     <Sparkles className="h-4 w-4 text-amber-300" />
                     <span>Ask Parish AI</span>
@@ -131,7 +131,7 @@ export function ParishConciergeWidget() {
 
             {open && (
                 <div className="fixed bottom-5 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:right-5">
-                    <div className="flex items-center justify-between bg-[#0F2342] px-4 py-3.5 text-white">
+                    <div className="flex items-center justify-between bg-[#8B1E1E] px-4 py-3.5 text-white">
                         <div className="flex items-center gap-2.5">
                             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#8B1E1E]">
                                 <Sparkles className="h-4 w-4 text-amber-300" />
@@ -164,7 +164,7 @@ export function ParishConciergeWidget() {
                                 <div
                                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs ${msg.role === "user"
                                         ? "bg-[#8B1E1E] text-white"
-                                        : "bg-[#0F2342] text-amber-300"
+                                        : "bg-[#8B1E1E] text-amber-300"
                                         }`}
                                 >
                                     {msg.role === "user" ? (
@@ -198,7 +198,7 @@ export function ParishConciergeWidget() {
                                     <button
                                         key={q}
                                         onClick={() => sendMessage(q)}
-                                        className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-[#0F2342] hover:border-[#0F2342] hover:bg-slate-100"
+                                        className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-[#8B1E1E] hover:border-[#8B1E1E] hover:bg-slate-100"
                                     >
                                         {q}
                                     </button>
@@ -224,7 +224,7 @@ export function ParishConciergeWidget() {
                             type="submit"
                             size="icon"
                             disabled={loading || !input.trim()}
-                            className="h-9 w-9 shrink-0 rounded-full bg-[#0F2342] text-white"
+                            className="h-9 w-9 shrink-0 rounded-full bg-[#8B1E1E] text-white"
                         >
                             <Send className="h-4 w-4" />
                         </Button>

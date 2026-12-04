@@ -19,7 +19,7 @@ export default function MassTimesPage() {
     return (
         <div className="space-y-14 pb-20">
             {/* Unified Navy Page Hero (Matches Homepage Aesthetic) */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2342] via-[#16325C] to-[#0B1930] py-12 text-center text-white sm:py-16">
+            <section className="relative overflow-hidden bg-gradient-to-br from-[#8B1E1E] via-[#6E1616] to-[#5C1212] py-12 text-center text-white sm:py-16">
                 <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl" />
                 <div className="relative mx-auto max-w-3xl space-y-3 px-4 sm:px-6">
                     <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-white/5 px-3.5 py-1 text-xs font-medium text-amber-200">
@@ -45,7 +45,7 @@ export default function MassTimesPage() {
                         </span>
                         <h2
                             id="schedules-heading"
-                            className="mt-2 text-2xl font-extrabold text-[#0F2342]"
+                            className="mt-2 text-2xl font-extrabold text-[#8B1E1E]"
                         >
                             Mass, Confession & Benediction
                         </h2>
@@ -60,7 +60,7 @@ export default function MassTimesPage() {
                             <BookOpenCheck className="h-4 w-4" />
                             Sacramental Preparation
                         </div>
-                        <h2 id="sacraments-heading" className="text-2xl font-extrabold text-[#0F2342]">
+                        <h2 id="sacraments-heading" className="text-2xl font-extrabold text-[#8B1E1E]">
                             Sacraments & RCIA Guidelines
                         </h2>
                         <p className="mx-auto max-w-lg text-sm text-slate-600">
@@ -74,7 +74,7 @@ export default function MassTimesPage() {
                 {/* Emergency Sick Call / Office Note */}
                 <section className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
                     <div>
-                        <h3 className="font-bold text-[#0F2342]">
+                        <h3 className="font-bold text-[#8B1E1E]">
                             Need an Emergency Sick Call or Marriage Inquiry?
                         </h3>
                         <p className="text-sm text-slate-600">

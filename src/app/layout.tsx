@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   title: "Holy Spirit Catholic Church | Kubwa byazhin Across, Abuja",
   description:
     "Official website of Holy Spirit Catholic Church, Kubwa byazhin Across, Catholic Archdiocese of Abuja. Parish Priest: Rev. Fr. Leo Kor.",
+  icons: {
+    icon: "/church.ico",
+    shortcut: "/church.ico",
+  },
 };
 
 export default function RootLayout({
@@ -27,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900 antialiased selection:bg-[#1B365D] selection:text-white">
+      <body className="min-h-screen bg-[#FAF9F6] font-sans text-slate-900 antialiased selection:bg-[#8B1E1E] selection:text-white">
         {children}
       </body>
     </html>

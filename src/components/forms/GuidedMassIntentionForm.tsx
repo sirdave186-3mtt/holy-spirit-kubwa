@@ -55,7 +55,7 @@ export function GuidedMassIntentionForm() {
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white">
                         <CheckCircle2 className="h-6 w-6" />
                     </div>
-                    <h3 className="text-xl font-bold text-[#0F2342]">
+                    <h3 className="text-xl font-bold text-[#8B1E1E]">
                         Mass Intention Received
                     </h3>
                     <p className="mx-auto max-w-md text-sm text-slate-700">
@@ -86,7 +86,7 @@ export function GuidedMassIntentionForm() {
                         Step {step} of 2
                     </span>
                 </div>
-                <CardTitle className="text-xl font-bold text-[#0F2342]">
+                <CardTitle className="text-xl font-bold text-[#8B1E1E]">
                     Guided Mass Intention Request
                 </CardTitle>
                 <CardDescription>
@@ -109,7 +109,7 @@ export function GuidedMassIntentionForm() {
                                             key={type}
                                             onClick={() => setForm({ ...form, intentionType: type })}
                                             className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all sm:text-sm ${form.intentionType === type
-                                                    ? "border-[#0F2342] bg-[#0F2342] text-white"
+                                                    ? "border-[#8B1E1E] bg-[#8B1E1E] text-white"
                                                     : "border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-slate-100"
                                                 }`}
                                         >
@@ -166,7 +166,7 @@ export function GuidedMassIntentionForm() {
                                     type="button"
                                     onClick={() => setStep(2)}
                                     disabled={!form.intentionDetails || !form.preferredDate}
-                                    className="rounded-full bg-[#0F2342] px-6 text-white"
+                                    className="rounded-full bg-[#8B1E1E] px-6 text-white"
                                 >
                                     Continue to Contact & Stipend
                                 </Button>

@@ -3,6 +3,7 @@ import {
     PARISH_INFO,
     MASS_SCHEDULES,
     SACRAMENT_GUIDES,
+    CLERGY_AND_LEADERSHIP,
     GROUPS_AND_SOCIETIES,
     GIVING_ACCOUNTS,
     BULLETINS,
@@ -77,6 +78,11 @@ SACRAMENTAL PREPARATION & REQUIREMENTS:
 ${SACRAMENT_GUIDES.map(
         (s) =>
             `${s.title}: ${s.summary}\n  Requirements: ${s.requirements.join("; ")}\n  Schedule: ${s.scheduleNote}`
+    ).join("\n")}
+
+PARISH CLERGY & PASTORAL COUNCIL:
+${CLERGY_AND_LEADERSHIP.map(
+        (l) => `- ${l.name} — ${l.role}${l.quoteOrBio ? ` (${l.quoteOrBio})` : ""}`
     ).join("\n")}
 
 PARISH GROUPS & SOCIETIES:
