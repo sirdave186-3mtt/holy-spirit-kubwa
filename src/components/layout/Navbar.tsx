@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
     Menu,
     X,
-    Cross,
     ChevronDown,
     HeartHandshake,
     Clock,
@@ -45,9 +44,11 @@ export function Navbar() {
             <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
                 {/* Brand Logo (No Wrapping) */}
                 <Link href="/" className="flex shrink-0 items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B1E1E] to-[#631313] text-white shadow-sm ring-1 ring-black/5">
-                        <Cross className="h-5 w-5" />
-                    </div>
+                    <img
+                        src="/images/church.ico"
+                        alt="Holy Spirit Catholic Church Logo"
+                        className="h-10 w-10 rounded-xl object-contain bg-white p-0.5 shadow-sm ring-1 ring-black/5"
+                    />
                     <div>
                         <span className="block whitespace-nowrap text-base font-extrabold tracking-tight text-[#8B1E1E] sm:text-lg">
                             Holy Spirit Catholic Church

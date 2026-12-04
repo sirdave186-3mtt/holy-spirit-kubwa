@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cross, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { PARISH_INFO } from "@/data/parish-placeholders";
 
 export function Footer() {
@@ -9,9 +9,11 @@ export function Footer() {
                 {/* Brand */}
                 <div className="space-y-3">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7A1C1C] text-white">
-                            <Cross className="h-5 w-5" />
-                        </div>
+                        <img
+                            src="/images/church.ico"
+                            alt="Holy Spirit Catholic Church Logo"
+                            className="h-10 w-10 rounded-xl object-contain bg-white p-1"
+                        />
                         <div>
                             <h3 className="font-bold text-white">{PARISH_INFO.name}</h3>
                             <p className="text-xs text-amber-300">{PARISH_INFO.archdiocese}</p>
