@@ -19,7 +19,7 @@ export const PARISH_INFO: ParishInfo = {
     parishPriest: "Rev. Fr. Leo Kor",
     introVideoYouTubeId: "dQw4w9WgXcQ", // Replace with Parish Welcome Video ID
     officeHours: "Tuesday – Thursday: 9:00 AM – 12:00 PM & 4:00 PM – 6:00 PM",
-    phone: "+234 805 565 1851",
+    phone: "+234 805 876 2498",
     whatsappNumber: "2348058762498",
     email: "holyspiritparish.catholicchurch@gmail.com",
     mapEmbedUrl:
