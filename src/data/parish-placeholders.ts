@@ -20,7 +20,7 @@ export const PARISH_INFO: ParishInfo = {
     introVideoYouTubeId: "dQw4w9WgXcQ", // Replace with Parish Welcome Video ID
     officeHours: "Tuesday – Thursday: 9:00 AM – 12:00 PM & 4:00 PM – 6:00 PM",
     phone: "+234 805 565 1851",
-    whatsappNumber: "2348055651851",
+    whatsappNumber: "2348058762498",
     email: "holyspiritparish.catholicchurch@gmail.com",
     mapEmbedUrl:
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31514.123456789!2d7.3200!3d9.1500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e7428382315f5%3A0x8e83b6b33c3b50b5!2sKubwa%2C%20Abuja!5e0!3m2!1sen!2sng!4v1700000000000",
